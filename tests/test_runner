@@ -1,0 +1,18 @@
+import unittest
+from src.columnar_db import ColumnarDB
+
+class TestColumnarDB(unittest.TestCase):
+    def setUp(self):
+        self.db = ColumnarDB()
+
+    def test_insert(self):
+        self.db.insert('test_table', {'id': 1, 'name': 'test_name'})
+        self.assertEqual(len(self.db.get('test_table')), 1)
+
+    def test_query(self):
+        self.db.insert('test_table', {'id': 1, 'name': 'test_name'})
+        result = self.db.query('test_table', 'id=1')
+        self.assertEqual(result[0]['name'], 'test_name')
+
+if __name__ == '__main__':
+    unittest.main()

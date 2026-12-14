@@ -1,0 +1,7 @@
+from columnar_db import ColumnarDB
+
+if __name__ == '__main__':
+    db = ColumnarDB()
+    db.insert('test_table', {'id': 1, 'name': 'test_name'})
+    result = db.query('test_table', 'id=1')
+    print(result)
